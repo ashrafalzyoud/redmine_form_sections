@@ -389,6 +389,14 @@ function testIssueShowLayout(arrangeDefault) {
   check(!isHidden(rows[1]) && rows[1].children[0].firstElementChild === partialRows.fields[2] &&
         rows[1].children[1].firstElementChild === partialRows.fields[3], 'Unchecking restores the hidden row in place');
 
+  const notes = issueFixture([{ title: 'Notes', columns: 2, rows: [[1, 2], [3, null]] }], { ordinary: [1, 2, 3], wide: [] });
+  notes.fields[1].querySelector(':scope > .value').textContent = 'Short';
+  notes.fields[2].querySelector(':scope > .value').textContent = 'A long note. '.repeat(12);
+  notes.fields[3].querySelector(':scope > .value').textContent = 'one\ntwo\nthree';
+  arrangeDefault(notes.document);
+  check(!notes.fields[1].matches('.rfs-long') && notes.fields[2].matches('.rfs-long') && notes.fields[3].matches('.rfs-long'),
+        'Long or multi-line values are marked as long notes');
+
   const allEmpty = issueFixture([{ title: 'One', columns: 1, rows: [[1]] }, { title: 'Two', columns: 1, rows: [[2]] }], { wide: [] });
   arrangeIssueShowFields(allEmpty.document);
   const [allEmptyControl] = allEmpty.document.querySelectorAll('.rfs-show-filter');

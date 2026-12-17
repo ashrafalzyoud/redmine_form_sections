@@ -56,6 +56,75 @@
     text-align: start;
   }
 
+  /* Long notes: the whole row, label above, warm paper-like card, roomy line height. */
+  .rfs-show-sections .rfs-cell:has(> .attribute.rfs-long) {
+    grid-column: 1 / -1;
+  }
+
+  .issue .attributes .rfs-show-sections .attribute.rfs-long {
+    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 12px 16px;
+    background: #fffbee;
+    border-color: #ecdca8;
+    border-inline-start: 4px solid #d9b44a;
+  }
+
+  .issue .attributes .rfs-show-sections .attribute.rfs-long:hover {
+    background: #fff7df !important;
+  }
+
+  .issue .attributes .rfs-show-sections .attribute.rfs-long > .label {
+    flex: 0 0 auto;
+    color: #7a5a12;
+  }
+
+  .issue .attributes .rfs-show-sections .attribute.rfs-long > .value {
+    flex: 1 1 auto;
+    line-height: 1.75;
+  }
+
+  .issue .attributes .rfs-show-sections .attribute.rfs-long > .value > :first-child {
+    margin-block-start: 0;
+  }
+
+  .issue .attributes .rfs-show-sections .attribute.rfs-long > .value > :last-child {
+    margin-block-end: 0;
+  }
+
+  /* Shortened until "show more" is pressed. */
+  .issue .attributes .rfs-show-sections .attribute .value.rfs-clamped {
+    max-block-size: 9.5em;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  }
+
+  .issue .attributes .rfs-show-sections .attribute > .rfs-more {
+    align-self: flex-start;
+    margin: 0;
+    padding: 3px 12px;
+    font: inherit;
+    font-size: .92em;
+    color: var(--rfs-hover);
+    background: #fff;
+    border: 1px solid var(--rfs-hover);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease;
+  }
+
+  .issue .attributes .rfs-show-sections .attribute > .rfs-more:hover {
+    color: #fff;
+    background: var(--rfs-hover);
+  }
+
+  .issue .attributes .rfs-show-sections .attribute > .rfs-more[hidden] {
+    display: none;
+  }
+
   /* Narrow cell (3-4 columns on small screens): label above value. */
   @container rfs-cell (max-width: 15rem) {
     .issue .attributes .rfs-show-sections .attribute {

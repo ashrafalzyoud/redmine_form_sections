@@ -1,6 +1,8 @@
 en:
   project_module_redmine_form_sections: "Form Sections"
   label_rfs_other_fields: "Other fields"
+  label_rfs_show_more: "Show more"
+  label_rfs_show_less: "Show less"
   label_rfs_hide_empty_fields: "Hide empty fields"
   label_rfs_layouts_yaml: "Form configuration"
   label_rfs_export_yaml: "Export YAML configuration"

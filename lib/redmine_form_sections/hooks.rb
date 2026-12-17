@@ -10,7 +10,9 @@ module RedmineFormSections
 
       view = context.fetch(:hook_caller)
       view.tag.template(id: 'rfs-issue-show-details', data: { sections: sections.to_json,
-                                                            other_fields: view.l(:label_rfs_other_fields) })
+                                                            other_fields: view.l(:label_rfs_other_fields),
+                                                            show_more: view.l(:label_rfs_show_more),
+                                                            show_less: view.l(:label_rfs_show_less) })
     end
 
     def view_issues_show_description_bottom(context = {})

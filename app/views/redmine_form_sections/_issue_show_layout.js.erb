@@ -11,6 +11,52 @@ function hasRenderedFieldValue(value) {
   });
 }
 
+// A long note: a lot of text or several lines. It gets the whole row and a calmer, easier-to-read card.
+function isLongFieldValue(node) {
+  const text = (node.querySelector(':scope > .value')?.innerText || '').trim();
+  return text.length > 100 || text.split(/\n+/).filter(line => line.trim()).length >= 3;
+}
+
+// Long notes are shortened to a few lines with a "show more" button, only when they really overflow.
+function clampLongValues(nodes, labels, window) {
+  const entries = [];
+  const raf = globalThis.requestAnimationFrame?.bind(globalThis) || (callback => callback());
+
+  function measure(entry) {
+    const { value, button } = entry;
+    if (entry.expanded) return;
+
+    value.classList.toggle('rfs-clamped', true);
+    const overflows = value.scrollHeight > value.clientHeight + 2;
+    value.classList.toggle('rfs-clamped', overflows);
+    button.hidden = !overflows;
+  }
+
+  raf(() => {
+    for (const node of nodes) {
+      const value = node.querySelector(':scope > .value');
+      if (!value || typeof value.scrollHeight !== 'number') continue;
+
+      const button = node.ownerDocument.createElement('button');
+      button.type = 'button';
+      button.className = 'rfs-more';
+      button.hidden = true;
+      button.textContent = labels.more;
+      const entry = { value, button, expanded: false };
+      button.addEventListener('click', () => {
+        entry.expanded = !entry.expanded;
+        value.classList.toggle('rfs-clamped', !entry.expanded);
+        button.textContent = entry.expanded ? labels.less : labels.more;
+      });
+      node.appendChild(button);
+      entries.push(entry);
+      measure(entry);
+    }
+    // Zoom or a narrower window changes how many lines the text needs.
+    window?.addEventListener('resize', () => entries.forEach(measure));
+  });
+}
+
 function attachEmptyFieldFilter(checkbox, sections, window) {
   // Inspect all values before the filter changes their visibility.
   const emptyFields = new Set(sections.flatMap(({ groups }) => groups.flatMap(({ nodes }) => nodes)).filter(node =>
@@ -18,6 +64,9 @@ function attachEmptyFieldFilter(checkbox, sections, window) {
   ));
 
   for (const node of emptyFields) node.classList.toggle('rfs-empty', true);
+  for (const node of sections.flatMap(({ groups }) => groups.flatMap(({ nodes }) => nodes))) {
+    if (!emptyFields.has(node) && isLongFieldValue(node)) node.classList.toggle('rfs-long', true);
+  }
   function updateFilter() {
     for (const { section, groups } of sections) {
       let visible = false;
@@ -163,5 +212,9 @@ function arrangeIssueShowFields(document) {
   }
 
   moves.forEach(({ origin }) => origin.remove());
+  clampLongValues(container.querySelectorAll('.rfs-long'), {
+    more: start.dataset.showMore || 'Show more',
+    less: start.dataset.showLess || 'Show less'
+  }, document.defaultView);
   ordinary?.remove();
 }

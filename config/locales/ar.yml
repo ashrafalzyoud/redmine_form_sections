@@ -3,6 +3,8 @@
 ar:
   project_module_redmine_form_sections: "أقسام النموذج"
   label_rfs_other_fields: "حقول أخرى"
+  label_rfs_show_more: "عرض المزيد"
+  label_rfs_show_less: "عرض أقل"
   label_rfs_hide_empty_fields: "إخفاء الحقول الفارغة"
   label_rfs_layouts_yaml: "إعدادات النموذج"
   label_rfs_export_yaml: "تصدير إعدادات YAML"
