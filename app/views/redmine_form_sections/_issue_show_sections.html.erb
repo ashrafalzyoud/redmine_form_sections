@@ -17,21 +17,106 @@
     display: none;
   }
 
-  .rfs-show-sections .rfs-section {
-    border: 1px solid #c5d0d8;
-    border-radius: 6px;
-    padding: 4px 10px;
-    margin-block: 8px;
+  /* ---- Look: cards, label + value on one line, banner titles ----
+     Tweak the look from these variables only. */
+  .rfs-show-sections {
+    --rfs-banner-from: #e6f0ee;
+    --rfs-banner-to: #5fa3c4;
+    --rfs-banner-text: #0b4a7a;
+    --rfs-card-bg: #fff;
+    --rfs-card-border: #dfe6ea;
+    --rfs-label-color: #4a5a66;
+    --rfs-label-width: 42%;
+    --rfs-gap: 10px;
   }
 
-  .rfs-show-sections .rfs-section legend {
+  .rfs-show-sections .rfs-section {
+    border: 0;
+    padding: 0;
+    margin-block: 14px;
+    min-inline-size: 0;
+  }
+
+  /* Banner title (the float lets a <legend> take the full width). */
+  .rfs-show-sections .rfs-section > legend {
+    float: left;
+    box-sizing: border-box;
+    inline-size: 100%;
+    margin: 0 0 var(--rfs-gap);
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-align: center;
     font-weight: bold;
-    padding-inline: 8px;
     text-transform: uppercase;
+    color: var(--rfs-banner-text);
+    background: linear-gradient(to right, var(--rfs-banner-from), var(--rfs-banner-to), var(--rfs-banner-from));
+  }
+
+  .rfs-show-sections .rfs-section > legend + * {
+    clear: both;
+  }
+
+  .rfs-show-sections .rfs-section > .rfs-row {
+    column-gap: var(--rfs-gap);
+    row-gap: var(--rfs-gap);
+    margin-block-end: var(--rfs-gap);
+  }
+
+  .rfs-show-sections .rfs-cell {
+    container: rfs-cell / inline-size;
+    min-inline-size: 0;
+  }
+
+  /* Field card. */
+  .issue .attributes .rfs-show-sections .rfs-cell > .attribute,
+  .issue .attributes .rfs-show-sections .rfs-show-full-width > .attribute {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 8px 12px;
+    min-block-size: 2.4em;
+    background: var(--rfs-card-bg);
+    border: 1px solid var(--rfs-card-border);
+    border-radius: 6px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+    overflow-wrap: anywhere;
   }
 
   .issue .attributes .rfs-show-sections .rfs-show-full-width > .attribute {
-    padding-inline-start: 0;
+    margin-block-end: var(--rfs-gap);
+  }
+
+  .issue .attributes .rfs-show-sections .attribute > .label {
+    flex: 0 0 var(--rfs-label-width);
+    float: none;
+    inline-size: auto;
+    margin: 0;
+    padding: 0;
+    text-align: start;
+    color: var(--rfs-label-color);
+    font-weight: bold;
+  }
+
+  .issue .attributes .rfs-show-sections .attribute > .value {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    text-align: start;
+  }
+
+  /* Narrow cell (3-4 columns on small screens): label above value. */
+  @container rfs-cell (max-width: 15rem) {
+    .issue .attributes .rfs-show-sections .attribute {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 2px;
+    }
+    .issue .attributes .rfs-show-sections .attribute > .label {
+      flex-basis: auto;
+    }
   }
 </style>
 

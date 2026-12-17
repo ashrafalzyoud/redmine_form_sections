@@ -13,12 +13,12 @@
     container: rfs-ticket-section / inline-size;
   }
 
-  :is(#rfs-sections, .rfs-show-sections) :is([data-rfs-columns="3"], [data-rfs-columns="4"]) > .rfs-row > .rfs-cell > :is(p, .attribute) {
+  #rfs-sections :is([data-rfs-columns="3"], [data-rfs-columns="4"]) > .rfs-row > .rfs-cell > :is(p, .attribute) {
     padding-inline-start: 0;
     overflow-wrap: anywhere;
   }
 
-  :is(#rfs-sections, .rfs-show-sections) :is([data-rfs-columns="3"], [data-rfs-columns="4"]) > .rfs-row > .rfs-cell > :is(p, .attribute) > :is(label:first-child, .label) {
+  #rfs-sections :is([data-rfs-columns="3"], [data-rfs-columns="4"]) > .rfs-row > .rfs-cell > :is(p, .attribute) > :is(label:first-child, .label) {
     display: block;
     float: none;
     inline-size: auto;
