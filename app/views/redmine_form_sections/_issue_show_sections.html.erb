@@ -56,38 +56,29 @@
     text-align: start;
   }
 
-  /* Long notes: the whole row, label above, warm paper-like card, roomy line height. */
-  .rfs-show-sections .rfs-cell:has(> .attribute.rfs-long) {
-    grid-column: 1 / -1;
-  }
-
+  /* Long notes: same size as the other cards, label above, text below, compact. */
   .issue .attributes .rfs-show-sections .attribute.rfs-long {
     flex-wrap: wrap;
     flex-direction: column;
     align-items: stretch;
-    gap: 6px;
-    padding: 12px 16px;
-    background: #fffbee;
-    border-color: #ecdca8;
-    border-inline-start: 4px solid #d9b44a;
-  }
-
-  .issue .attributes .rfs-show-sections .attribute.rfs-long:hover {
-    background: #fff7df !important;
+    gap: 4px;
+    padding: 8px 14px;
   }
 
   .issue .attributes .rfs-show-sections .attribute.rfs-long > .label {
     flex: 0 0 auto;
-    color: #7a5a12;
+    inline-size: auto;
+    padding-block-end: 4px;
+    border-block-end: 1px solid #e3ecf7;
   }
 
   .issue .attributes .rfs-show-sections .attribute.rfs-long > .value {
     flex: 1 1 auto;
-    line-height: 1.75;
+    line-height: 1.6;
   }
 
-  .issue .attributes .rfs-show-sections .attribute.rfs-long > .value > :first-child {
-    margin-block-start: 0;
+  .issue .attributes .rfs-show-sections .attribute.rfs-long > .value p {
+    margin: 0 0 .4em;
   }
 
   .issue .attributes .rfs-show-sections .attribute.rfs-long > .value > :last-child {
@@ -96,7 +87,7 @@
 
   /* Shortened until "show more" is pressed. */
   .issue .attributes .rfs-show-sections .attribute .value.rfs-clamped {
-    max-block-size: 9.5em;
+    max-block-size: 8em;
     overflow: hidden;
     -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
     mask-image: linear-gradient(to bottom, #000 70%, transparent);
