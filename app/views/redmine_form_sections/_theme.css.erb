@@ -1,57 +1,48 @@
   /* ---- Shared look for the edit form (#rfs-sections) and the issue view (.rfs-show-sections) ----
-     Navy panel with the banner image, white field cards, gold accents.
-     Tweak the look from these variables only (replace assets/images/form-sections-banner.jpg to change the banner). */
+     Light panel with a faint watermark, a logo header, navy titles with gold hairlines and white field cards.
+     Tweak the look from these variables only (images: assets/images/form-sections-logo.png and -watermark.png). */
   :is(#rfs-sections, .rfs-show-sections) {
     --rfs-navy: #152d4e;
-    --rfs-navy-deep: #0a2040;
+    --rfs-title: #174f7c;
     --rfs-gold: #c9a24d;
-    --rfs-gold-soft: #f0dca8;
     --rfs-ink: #1b2f4b;
     --rfs-muted: #7a8aa3;
     --rfs-accent: var(--rfs-gold);
     --rfs-card-bg: #fff;
     --rfs-card-bg-hover: #fffcf3;
-    --rfs-card-border: #d9e1ee;
-    --rfs-card-edge: #6f8fb8;
+    --rfs-card-border: #d5dfec;
+    --rfs-card-edge: #7d9cc4;
     --rfs-label-color: var(--rfs-ink);
     --rfs-label-width: 42%;
     --rfs-gap: 10px;
     --rfs-radius: 8px;
-    --rfs-banner-h: 160px;
-    --rfs-banner-image: url("<%= Redmine::Utils.relative_url_root %>/plugin_assets/redmine_form_sections/images/form-sections-banner.jpg?v=<%= Redmine::Plugin.find(:redmine_form_sections).version %>");
+    --rfs-logo-h: 92px;
+    --rfs-logo: url("<%= rfs_image_path(name: 'logo', v: 2) %>");
+    --rfs-watermark: url("<%= rfs_image_path(name: 'watermark', v: 2) %>");
 
     box-sizing: border-box;
     margin-block: 14px;
-    padding: 18px;
+    padding: 16px 18px 6px;
+    border: 1px solid #d3deec;
     border-radius: 14px;
     color: var(--rfs-ink);
     background:
-      repeating-linear-gradient(115deg, transparent 0 46px, rgba(255, 255, 255, .035) 46px 47px),
-      linear-gradient(180deg, var(--rfs-navy) 0, #10264a 55%, var(--rfs-navy-deep) 100%);
-    box-shadow: 0 10px 28px rgba(10, 32, 64, .35), inset 0 0 0 1px rgba(201, 162, 77, .25);
+      var(--rfs-watermark) center / 380px auto no-repeat space,
+      repeating-linear-gradient(115deg, transparent 0 46px, rgba(23, 79, 124, .03) 46px 47px),
+      linear-gradient(180deg, #f7faff 0, #eaf0f9 100%);
+    box-shadow: 0 6px 20px rgba(23, 50, 90, .10), inset 0 1px 0 #fff;
   }
 
-  /* Banner header: the image fades out on every side so it melts into the panel. */
+  /* Logo header: logo in the middle, gold hairlines fading towards both sides. */
   :is(#rfs-sections, .rfs-show-sections)::before {
     content: "";
     display: block;
-    block-size: var(--rfs-banner-h);
-    margin: -18px -18px 12px;
-    background: var(--rfs-banner-image) center / auto 100% no-repeat;
-    -webkit-mask-image:
-      radial-gradient(ellipse calc(var(--rfs-banner-h) * 1.35) 100% at 50% 50%, #000 55%, transparent 100%),
-      linear-gradient(to bottom, #000 62%, transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-image:
-      radial-gradient(ellipse calc(var(--rfs-banner-h) * 1.35) 100% at 50% 50%, #000 55%, transparent 100%),
-      linear-gradient(to bottom, #000 62%, transparent 100%);
-    mask-composite: intersect;
-  }
-
-  @media (max-width: 899px) {
-    :is(#rfs-sections, .rfs-show-sections) {
-      --rfs-banner-h: 120px;
-    }
+    block-size: calc(var(--rfs-logo-h) + 8px);
+    margin-block-end: 10px;
+    background:
+      var(--rfs-logo) center / auto var(--rfs-logo-h) no-repeat,
+      linear-gradient(to right, rgba(201, 162, 77, 0), rgba(201, 162, 77, .8)) 4% 50% / 34% 1px no-repeat,
+      linear-gradient(to right, rgba(201, 162, 77, .8), rgba(201, 162, 77, 0)) 96% 50% / 34% 1px no-repeat;
   }
 
   :is(#rfs-sections, .rfs-show-sections) .rfs-section {
@@ -61,7 +52,7 @@
     min-inline-size: 0;
   }
 
-  /* Section title: centered, gold on a glass band, with rules fading outwards.
+  /* Section title: centered, navy on a white-blue band with a gold underline and hairlines.
      (float + full width lets a <legend> behave like a normal block.) */
   :is(#rfs-sections, .rfs-show-sections) .rfs-section > legend {
     float: left;
@@ -73,17 +64,16 @@
     inline-size: 100%;
     margin: 0 0 var(--rfs-gap);
     padding: 9px 16px;
-    border: 1px solid rgba(201, 162, 77, .45);
+    border: 1px solid #c9d8ea;
     border-radius: 10px;
     text-align: center;
     font-weight: 700;
     font-size: 1.08em;
-    letter-spacing: .04em;
+    letter-spacing: .03em;
     text-transform: uppercase;
-    color: var(--rfs-gold-soft);
-    text-shadow: 0 1px 2px rgba(0, 0, 0, .45);
-    background: linear-gradient(180deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .03));
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 2px 8px rgba(0, 0, 0, .25);
+    color: var(--rfs-title);
+    background: linear-gradient(180deg, #ffffff, #e9f1fa);
+    box-shadow: inset 0 -2px 0 rgba(201, 162, 77, .65), 0 2px 6px rgba(23, 50, 90, .08);
   }
 
   :is(#rfs-sections, .rfs-show-sections) .rfs-section > legend::before,
@@ -94,19 +84,19 @@
   }
 
   :is(#rfs-sections, .rfs-show-sections) .rfs-section > legend::before {
-    background: linear-gradient(to right, rgba(201, 162, 77, 0), rgba(201, 162, 77, .85));
+    background: linear-gradient(to right, rgba(201, 162, 77, 0), rgba(201, 162, 77, .9));
   }
 
   :is(#rfs-sections, .rfs-show-sections) .rfs-section > legend::after {
-    background: linear-gradient(to right, rgba(201, 162, 77, .85), rgba(201, 162, 77, 0));
+    background: linear-gradient(to right, rgba(201, 162, 77, .9), rgba(201, 162, 77, 0));
   }
 
   :is(#rfs-sections, .rfs-show-sections) .rfs-section > legend:dir(rtl)::before {
-    background: linear-gradient(to left, rgba(201, 162, 77, 0), rgba(201, 162, 77, .85));
+    background: linear-gradient(to left, rgba(201, 162, 77, 0), rgba(201, 162, 77, .9));
   }
 
   :is(#rfs-sections, .rfs-show-sections) .rfs-section > legend:dir(rtl)::after {
-    background: linear-gradient(to left, rgba(201, 162, 77, .85), rgba(201, 162, 77, 0));
+    background: linear-gradient(to left, rgba(201, 162, 77, .9), rgba(201, 162, 77, 0));
   }
 
   :is(#rfs-sections, .rfs-show-sections) .rfs-section > legend + * {
@@ -138,7 +128,7 @@
     border: 1px solid var(--rfs-card-border);
     border-inline-start: 3px solid var(--rfs-card-edge);
     border-radius: var(--rfs-radius);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .18);
+    box-shadow: 0 1px 3px rgba(23, 50, 90, .10);
     overflow-wrap: anywhere;
     transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease, transform .15s ease;
   }
@@ -154,7 +144,7 @@
   .issue .attributes .rfs-show-sections .attribute:hover {
     background: var(--rfs-card-bg-hover) !important;
     border-color: var(--rfs-gold) !important;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, .32), 0 0 0 1px rgba(201, 162, 77, .45);
+    box-shadow: 0 6px 16px rgba(23, 50, 90, .16), 0 0 0 1px rgba(201, 162, 77, .35);
     transform: translateY(-1px);
   }
 
@@ -175,11 +165,11 @@
     background-image: linear-gradient(to bottom, rgba(192, 57, 43, .06), rgba(192, 57, 43, 0));
   }
 
-  /* Empty values (issue view with the filter off) are muted instead of vanishing. */
+  /* Empty values (issue view with the filter off) are outlined instead of vanishing. */
   .issue .attributes .rfs-show-sections .attribute.rfs-empty {
-    background: #e9eef6;
-    border-color: transparent;
-    border-inline-start-color: #aab8cf;
+    background: transparent;
+    border: 1px dashed #bccbe0;
+    border-inline-start: 3px solid #bccbe0;
     box-shadow: none;
   }
 
@@ -200,6 +190,12 @@
   :is(#rfs-sections, .rfs-show-sections) .rfs-cell:nth-child(2) > :is(p, .attribute) { animation-delay: .04s; }
   :is(#rfs-sections, .rfs-show-sections) .rfs-cell:nth-child(3) > :is(p, .attribute) { animation-delay: .08s; }
   :is(#rfs-sections, .rfs-show-sections) .rfs-cell:nth-child(4) > :is(p, .attribute) { animation-delay: .12s; }
+
+  @media (max-width: 899px) {
+    :is(#rfs-sections, .rfs-show-sections) {
+      --rfs-logo-h: 70px;
+    }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     :is(#rfs-sections, .rfs-show-sections) :is(p, .attribute) {

@@ -18,3 +18,9 @@ get 'redmine_form_sections/editor',
 patch 'redmine_form_sections/editor',
       to: 'redmine_form_sections_editor#update',
       as: :rfs_editor_save
+
+# Decorative images (logo, watermark) used by the form and issue view themes.
+get 'redmine_form_sections/images/:name',
+    to: 'redmine_form_sections_assets#show',
+    as: :rfs_image,
+    constraints: { name: /logo|watermark/ }

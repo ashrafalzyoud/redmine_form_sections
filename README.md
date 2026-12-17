@@ -15,7 +15,7 @@ It groups custom fields into named sections with explicit rows and one to four c
 - Arrange custom fields in rows of one to four cells and place them by drag and drop or with the positioning dialog.
 - Find unclassified fields using a search box.
 - In the edit form, required fields left empty are highlighted; in the issue view, empty fields are muted when the filter is off.
-- Navy panel with a banner image (replace `assets/images/form-sections-banner.jpg`), centered gold section titles and white field cards, with a hover/focus effect, shared by the edit form and the issue view (colors are CSS variables in `_theme.css.erb`).
+- Light panel with a logo header and a faint watermark (replace the PNGs in `assets/images/`; they are served by the plugin itself), centered navy section titles with gold accents and white field cards with a hover/focus effect, shared by the edit form and the issue view (colors are CSS variables in `_theme.css.erb`).
 - Enable the plugin independently for each project.
 - Hide empty fields on the issue view with an optional filter (off by default).
 - Validate configuration before saving and detect concurrent edits.
