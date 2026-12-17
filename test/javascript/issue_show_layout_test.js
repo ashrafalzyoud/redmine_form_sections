@@ -336,18 +336,8 @@ function testIssueShowLayout(arrangeDefault) {
   const isHidden = node => node.matches('.rfs-hidden-by-filter');
   check(checkbox.checked === true, 'Filter can be turned on');
 
-  const counted = filtered.document.querySelectorAll('legend');
-  check(counted.every(legend => /^\d+\/\d+$/.test(legend.dataset.rfsCount)), 'Every section title shows a filled/total counter');
   check([1, 6, 7, 8, 9, 10].every(id => filtered.fields[id].matches('.rfs-empty')) &&
         [2, 3, 4, 5].every(id => !filtered.fields[id].matches('.rfs-empty')), 'Empty fields are marked as empty');
-
-  const collapsible = counted[0];
-  const collapsibleSection = collapsible.parentNode;
-  check(collapsible.tabIndex === 0 && !collapsibleSection.matches('.rfs-collapsed'), 'Section titles are focusable and start expanded');
-  collapsible.dispatchEvent({ type: 'click' });
-  check(collapsibleSection.matches('.rfs-collapsed'), 'Clicking a title collapses its section');
-  collapsible.dispatchEvent({ type: 'keydown', key: 'Enter' });
-  check(!collapsibleSection.matches('.rfs-collapsed'), 'Enter expands it again');
 
   const initial = issueFixture([{ title: 'One', columns: 1, rows: [[1]] }], { wide: [] });
   arrangeDefault(initial.document);

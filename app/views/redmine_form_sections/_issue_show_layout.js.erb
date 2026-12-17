@@ -18,13 +18,6 @@ function attachEmptyFieldFilter(checkbox, sections, window) {
   ));
 
   for (const node of emptyFields) node.classList.toggle('rfs-empty', true);
-  for (const { section, groups } of sections) {
-    const nodes = new Set(groups.flatMap(group => group.nodes));
-    const filled = [...nodes].filter(node => !emptyFields.has(node)).length;
-    const legend = section.firstElementChild;
-    if (legend) legend.dataset.rfsCount = `${filled}/${nodes.size}`;
-  }
-
   function updateFilter() {
     for (const { section, groups } of sections) {
       let visible = false;
@@ -170,7 +163,5 @@ function arrangeIssueShowFields(document) {
   }
 
   moves.forEach(({ origin }) => origin.remove());
-  // After the filter has measured every value: a collapsed section cannot be measured.
-  filterSections.forEach(({ section, legend, title }) => rfsEnhanceSection(section, legend, title));
   ordinary?.remove();
 }
