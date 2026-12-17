@@ -15,7 +15,7 @@ It groups custom fields into named sections with explicit rows and one to four c
 - Arrange custom fields in rows of one to four cells and place them by drag and drop or with the positioning dialog.
 - Find unclassified fields using a search box.
 - Enable the plugin independently for each project.
-- Hide empty fields on the issue view with a filter enabled by default.
+- Hide empty fields on the issue view with an optional filter (off by default).
 - Validate configuration before saving and detect concurrent edits.
 - View, edit, and export the YAML configuration when advanced access is needed.
 - Use the administration interface in French, English or Arabic (right-to-left layouts supported).
@@ -44,11 +44,11 @@ The layout was checked on Redmine 7.0.3 with the default theme and Modern Redmin
 
 ### The filter on the issue view
 
-**Filter enabled (default)**
+**Filter enabled**
 
 ![Issue view with the checkbox checked and empty fields hidden](docs/images/issue-show-filter-enabled-en.png)
 
-**Filter disabled (all fields rendered by Redmine)**
+**Filter disabled (default, all fields shown)**
 
 ![Issue view with the checkbox unchecked and empty fields visible](docs/images/issue-show-filter-disabled-en.png)
 
@@ -103,8 +103,8 @@ Section headings are displayed in uppercase. Their saved text is preserved.
 
 - Sections take the place of the ordinary custom fields block, above the description. They contain only the fields Redmine has already rendered for the user. Visibility rules, labels, links, and value formatting are preserved.
 - Ordinary fields follow the configured layout and full-width fields appear below their section's columns. An empty full-width field omitted by Redmine stays absent. Rendered fields that are unassigned go into "Other fields".
-- **Hide empty fields** is checked by default. It hides empty fields and sections with no remaining visible fields. A value of `0`, "No", or a visible image counts as filled in.
-- Uncheck the box to show hidden fields without reloading the page. The box remains available even if all sections are hidden. Each new visit resets the filter to checked, without saving a preference.
+- **Hide empty fields** is unchecked by default. When checked, it hides empty fields and sections with no remaining visible fields. A value of `0`, "No", or a visible image counts as filled in.
+- Uncheck the box to show hidden fields without reloading the page. The box remains available even if all sections are hidden. Each new visit resets the filter to unchecked, without saving a preference.
 
 ## Administration
 

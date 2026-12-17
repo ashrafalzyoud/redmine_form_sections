@@ -1,5 +1,5 @@
 function hasRenderedFieldValue(value) {
-  if (value.innerText.replace(/[\s\u200B]/g, '')) return true;
+  if (value.innerText.replace(/[\s\p{Cf}]/gu, '')) return true;
 
   return [...value.querySelectorAll('img, svg, video, audio')].some(media => {
     const visible = media.checkVisibility?.({ visibilityProperty: true }) ?? (media.getClientRects().length > 0);
@@ -35,7 +35,7 @@ function attachEmptyFieldFilter(checkbox, sections, window) {
   }
 
   function resetFilter() {
-    checkbox.checked = true;
+    checkbox.checked = false;
     updateFilter();
   }
 

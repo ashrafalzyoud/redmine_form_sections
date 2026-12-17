@@ -129,7 +129,17 @@ function issueFixture(sections, { ordinary = [1, 2], wide = [3, 4], rightClass =
            descriptionSeparator, description, attachmentsSeparator, attachments, attachmentLink };
 }
 
-function testIssueShowLayout(arrangeIssueShowFields) {
+function testIssueShowLayout(arrangeDefault) {
+  // The filter starts unchecked. Most scenarios exercise the filtering itself, so they turn it on right after arranging.
+  const arrangeIssueShowFields = document => {
+    arrangeDefault(document);
+    const checkbox = document.querySelectorAll('.rfs-show-filter')[0]?.firstElementChild;
+    if (!checkbox) return;
+
+    checkbox.checked = true;
+    checkbox.dispatchEvent({ type: 'change' });
+  };
+
   function check(condition, description) {
     if (!condition) throw new Error(description);
   }
@@ -324,7 +334,13 @@ function testIssueShowLayout(arrangeIssueShowFields) {
   const checkbox = filterControl.firstElementChild;
   const [mixedSection, emptySection] = filtered.document.querySelectorAll('.rfs-section');
   const isHidden = node => node.matches('.rfs-hidden-by-filter');
-  check(checkbox.checked === true, 'Filter starts checked on consultation');
+  check(checkbox.checked === true, 'Filter can be turned on');
+
+  const initial = issueFixture([{ title: 'One', columns: 1, rows: [[1]] }], { wide: [] });
+  arrangeDefault(initial.document);
+  const [initialControl] = initial.document.querySelectorAll('.rfs-show-filter');
+  check(initialControl.firstElementChild.checked === false && !initial.document.querySelectorAll('.rfs-hidden-by-filter').length,
+        'Filter starts unchecked and every field is shown');
 
   function toggle(checkbox, checked) {
     checkbox.checked = checked;
@@ -348,7 +364,7 @@ function testIssueShowLayout(arrangeIssueShowFields) {
   filtered.document.defaultView.dispatchEvent({ type: 'pageshow', persisted: false });
   check(snapshot(filtered.document) === unfiltered, 'An initial pageshow does not override an active consultation');
   filtered.document.defaultView.dispatchEvent({ type: 'pageshow', persisted: true });
-  check(snapshot(filtered.document) === applied, 'Returning from the browser cache resets the filter to checked');
+  check(snapshot(filtered.document) === unfiltered, 'Returning from the browser cache resets the filter to its unchecked default');
 
   const partialRows = issueFixture([
     { title: 'Rows', columns: 2, rows: [[11, 1], [2, 3], [4, 5], [12, 13]] }

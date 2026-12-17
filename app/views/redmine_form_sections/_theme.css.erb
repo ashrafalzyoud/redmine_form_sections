@@ -1,0 +1,97 @@
+  /* ---- Shared look for the edit form (#rfs-sections) and the issue view (.rfs-show-sections) ----
+     Tweak the look from these variables only. */
+  :is(#rfs-sections, .rfs-show-sections) {
+    --rfs-banner-from: #e6f0ee;
+    --rfs-banner-to: #5fa3c4;
+    --rfs-banner-text: #0b4a7a;
+    --rfs-accent: #2f80b7;
+    --rfs-card-bg: #fff;
+    --rfs-card-bg-hover: #f7fbfe;
+    --rfs-card-border: #dfe6ea;
+    --rfs-label-color: #4a5a66;
+    --rfs-label-width: 42%;
+    --rfs-gap: 10px;
+    --rfs-radius: 6px;
+  }
+
+  :is(#rfs-sections, .rfs-show-sections) .rfs-section {
+    border: 0;
+    padding: 0;
+    margin-block: 14px;
+    min-inline-size: 0;
+  }
+
+  /* Banner title (the float lets a <legend> take the full width). */
+  :is(#rfs-sections, .rfs-show-sections) .rfs-section > legend {
+    float: left;
+    box-sizing: border-box;
+    inline-size: 100%;
+    margin: 0 0 var(--rfs-gap);
+    padding: 8px 12px;
+    border-radius: var(--rfs-radius);
+    text-align: center;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: var(--rfs-banner-text);
+    background: linear-gradient(to right, var(--rfs-banner-from), var(--rfs-banner-to), var(--rfs-banner-from));
+  }
+
+  :is(#rfs-sections, .rfs-show-sections) .rfs-section > legend + * {
+    clear: both;
+  }
+
+  :is(#rfs-sections, .rfs-show-sections) .rfs-section > .rfs-row {
+    column-gap: var(--rfs-gap);
+    row-gap: var(--rfs-gap);
+    margin-block-end: var(--rfs-gap);
+  }
+
+  :is(#rfs-sections, .rfs-show-sections) .rfs-cell {
+    container: rfs-cell / inline-size;
+    min-inline-size: 0;
+  }
+
+  /* Field card: edit form (p) and issue view (.attribute). */
+  #rfs-sections .rfs-cell > p,
+  #rfs-sections > .rfs-section > p,
+  .issue .attributes .rfs-show-sections .rfs-cell > .attribute,
+  .issue .attributes .rfs-show-sections .rfs-show-full-width > .attribute {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 8px 12px;
+    min-block-size: 2.4em;
+    background: var(--rfs-card-bg);
+    border: 1px solid var(--rfs-card-border);
+    border-inline-start: 3px solid var(--rfs-card-border);
+    border-radius: var(--rfs-radius);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+    overflow-wrap: anywhere;
+    transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+  }
+
+  #rfs-sections > .rfs-section > p,
+  .issue .attributes .rfs-show-sections .rfs-show-full-width > .attribute {
+    margin-block-end: var(--rfs-gap);
+  }
+
+  /* Hover (and keyboard focus inside a form card): accent edge, soft lift. */
+  #rfs-sections .rfs-cell > p:is(:hover, :focus-within),
+  #rfs-sections > .rfs-section > p:is(:hover, :focus-within),
+  .issue .attributes .rfs-show-sections .attribute:hover {
+    background: var(--rfs-card-bg-hover);
+    border-color: var(--rfs-accent);
+    box-shadow: 0 4px 12px rgba(20, 60, 90, .12);
+    transform: translateY(-1px);
+  }
+
+  #rfs-sections :is(.rfs-cell, .rfs-section) > p:is(:hover, :focus-within) > label,
+  .issue .attributes .rfs-show-sections .attribute:hover > .label {
+    color: var(--rfs-banner-text);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #rfs-sections p, .rfs-show-sections .attribute {
+      transition: none;
+      transform: none !important;
+    }
+  }

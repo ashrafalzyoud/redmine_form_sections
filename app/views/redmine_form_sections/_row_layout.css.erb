@@ -13,19 +13,6 @@
     container: rfs-ticket-section / inline-size;
   }
 
-  #rfs-sections :is([data-rfs-columns="3"], [data-rfs-columns="4"]) > .rfs-row > .rfs-cell > :is(p, .attribute) {
-    padding-inline-start: 0;
-    overflow-wrap: anywhere;
-  }
-
-  #rfs-sections :is([data-rfs-columns="3"], [data-rfs-columns="4"]) > .rfs-row > .rfs-cell > :is(p, .attribute) > :is(label:first-child, .label) {
-    display: block;
-    float: none;
-    inline-size: auto;
-    margin-inline-start: 0;
-    text-align: start;
-  }
-
   @container rfs-ticket-section (min-width: 42rem) {
     .rfs-section[data-rfs-columns="3"] > .rfs-row {
       --rfs-visible-columns: var(--rfs-columns);

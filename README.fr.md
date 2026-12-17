@@ -15,7 +15,7 @@ Il regroupe ces champs dans des sections nommées, structurées en lignes explic
 - Répartition des champs personnalisés en lignes comptant une à quatre cellules, par glisser-déposer ou avec le dialogue de positionnement.
 - Recherche parmi les champs non classés.
 - Activation du plugin individuellement par projet.
-- Filtre des champs non renseignés en consultation, coché par défaut.
+- Filtre optionnel des champs non renseignés en consultation (décoché par défaut).
 - Validation avant enregistrement et détection des modifications concurrentes.
 - Consultation, modification et export de la configuration YAML pour les usages avancés.
 - Interface d'administration disponible en français et en anglais.
@@ -44,7 +44,7 @@ Le rendu a été vérifié sur Redmine 7.0.3 avec le thème par défaut et Moder
 
 ### Le filtre en consultation
 
-**Filtre activé (comportement par défaut)**
+**Filtre activé**
 
 ![Fiche de consultation avec la case cochée et les champs vides masqués](docs/images/issue-show-filter-enabled-fr.png)
 
@@ -103,8 +103,8 @@ Les titres des sections s'affichent en majuscules. Le texte enregistré dans la 
 
 - Les sections prennent la place du bloc des champs personnalisés ordinaires, avant la description. Elles regroupent uniquement les champs que Redmine a déjà rendus pour l'utilisateur. Les règles de visibilité, les libellés, les liens et le formatage des valeurs sont conservés.
 - Les champs ordinaires suivent la disposition configurée et les champs pleine largeur apparaissent sous les colonnes de leur section. Un champ pleine largeur vide que Redmine omet reste absent. Les champs rendus qui ne sont pas classés rejoignent « Autres champs ».
-- La case **Masquer les champs non renseignés** est cochée par défaut. Elle masque les champs vides et les sections qui ne contiennent plus de champ visible. Une valeur `0`, « Non » ou une image visible compte comme renseignée.
-- Décocher la case réaffiche les champs masqués sans recharger la page. La case reste accessible même si toutes les sections sont masquées. Chaque nouvelle consultation réactive le filtre, sans enregistrer de préférence.
+- La case **Masquer les champs non renseignés** est décochée par défaut. Cochée, elle masque les champs vides et les sections qui ne contiennent plus de champ visible. Une valeur `0`, « Non » ou une image visible compte comme renseignée.
+- Décocher la case réaffiche les champs masqués sans recharger la page. La case reste accessible même si toutes les sections sont masquées. Chaque nouvelle consultation remet le filtre à l’état décoché, sans enregistrer de préférence.
 
 ## Administration
 

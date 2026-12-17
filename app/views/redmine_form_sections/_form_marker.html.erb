@@ -14,17 +14,28 @@
     display: none;
   }
 
-  #rfs-sections .rfs-section {
-    border: 1px solid #c5d0d8;
-    border-radius: 6px;
-    padding: 4px 10px;
-    margin: 8px 0;
+  <%= render partial: 'redmine_form_sections/theme', formats: [:css] %>
+
+  /* Edit form: label above the control, inside the card. */
+  #rfs-sections :is(.rfs-cell, .rfs-section) > p {
+    padding-inline-start: 12px;
+    clear: none;
   }
 
-  #rfs-sections .rfs-section legend {
+  #rfs-sections :is(.rfs-cell, .rfs-section) > p > label {
+    display: block;
+    float: none;
+    inline-size: auto;
+    margin: 0 0 4px;
+    text-align: start;
     font-weight: bold;
-    padding: 0 8px;
-    text-transform: uppercase;
+    color: var(--rfs-label-color);
+    transition: color .15s ease;
+  }
+
+  #rfs-sections :is(.rfs-cell, .rfs-section) > p :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+    max-inline-size: 100%;
+    box-sizing: border-box;
   }
 </style>
 
