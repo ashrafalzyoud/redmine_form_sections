@@ -59,3 +59,83 @@ function appendFieldRows(section, rows, columns, moveField) {
     return { element, nodes };
   });
 }
+
+function rfsStorage() {
+  try {
+    return globalThis.localStorage || null;
+  } catch {
+    return null;
+  }
+}
+
+// Collapsible section: click or Enter/Space on the title. The state is remembered per title in this browser.
+function rfsEnhanceSection(section, legend, title) {
+  if (!legend || typeof legend.addEventListener !== 'function') return;
+
+  const key = `rfs-collapsed:${title}`;
+  const read = () => {
+    try { return rfsStorage()?.getItem(key) === '1'; } catch { return false; }
+  };
+  const write = collapsed => {
+    try {
+      if (collapsed) rfsStorage()?.setItem(key, '1');
+      else rfsStorage()?.removeItem(key);
+    } catch { /* storage is optional */ }
+  };
+  const isCollapsed = () => section.classList.includes('rfs-collapsed');
+  const apply = collapsed => {
+    section.classList.toggle('rfs-collapsed', collapsed);
+    legend.setAttribute?.('aria-expanded', String(!collapsed));
+  };
+
+  legend.tabIndex = 0;
+  legend.setAttribute?.('role', 'button');
+  apply(read());
+
+  const toggle = () => {
+    apply(!isCollapsed());
+    write(isCollapsed());
+  };
+  legend.addEventListener('click', toggle);
+  legend.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+
+    event.preventDefault?.();
+    toggle();
+  });
+  // A browser cannot focus an invalid control inside a collapsed section: open it first.
+  section.addEventListener('invalid', () => apply(false), true);
+}
+
+// Edit form: "filled/total" counter on the title and a marker on required fields left empty.
+function rfsTrackFormSection(section, legend) {
+  const controlSelector = '[name^="issue[custom_field_values]"]';
+  const cards = [...section.querySelectorAll('p')].filter(card => card.querySelector(controlSelector));
+
+  function isFilled(card) {
+    return [...card.querySelectorAll(controlSelector)].some(control => {
+      if (control.type === 'hidden') return false;
+      if (control.type === 'checkbox' || control.type === 'radio') return control.checked && control.value !== '';
+
+      return String(control.value ?? '').trim() !== '';
+    });
+  }
+
+  function refresh() {
+    let filled = 0;
+    let missing = 0;
+    for (const card of cards) {
+      const done = isFilled(card);
+      const required = !!card.querySelector('label .required');
+      card.classList.toggle('rfs-missing', required && !done);
+      if (done) filled += 1;
+      if (required && !done) missing += 1;
+    }
+    legend.dataset.rfsCount = `${filled}/${cards.length}`;
+    legend.dataset.rfsMissing = missing ? '1' : '0';
+  }
+
+  refresh();
+  section.addEventListener('input', refresh);
+  section.addEventListener('change', refresh);
+}

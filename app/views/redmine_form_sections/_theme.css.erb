@@ -78,8 +78,8 @@
   #rfs-sections .rfs-cell > p:is(:hover, :focus-within),
   #rfs-sections > .rfs-section > p:is(:hover, :focus-within),
   .issue .attributes .rfs-show-sections .attribute:hover {
-    background: var(--rfs-card-bg-hover);
-    border-color: var(--rfs-accent);
+    background: var(--rfs-card-bg-hover) !important;
+    border-color: var(--rfs-accent) !important;
     box-shadow: 0 4px 12px rgba(20, 60, 90, .12);
     transform: translateY(-1px);
   }
@@ -89,9 +89,111 @@
     color: var(--rfs-banner-text);
   }
 
+  /* Focus ring inside an edit card. */
+  #rfs-sections :is(.rfs-cell, .rfs-section) > p:focus-within {
+    box-shadow: 0 0 0 3px rgba(47, 128, 183, .18), 0 4px 12px rgba(20, 60, 90, .12);
+  }
+
+  /* Numbers line up and read well in Arabic and Latin digits alike. */
+  :is(#rfs-sections, .rfs-show-sections) :is(.value, input, select, textarea) {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---- Collapsible sections: chevron + counter pill on the banner ---- */
+  :is(#rfs-sections, .rfs-show-sections) .rfs-section > legend[tabindex] {
+    cursor: pointer;
+    user-select: none;
+    transition: filter .15s ease;
+  }
+
+  :is(#rfs-sections, .rfs-show-sections) .rfs-section > legend[tabindex]:hover {
+    filter: brightness(.97) saturate(1.08);
+  }
+
+  :is(#rfs-sections, .rfs-show-sections) .rfs-section > legend:focus-visible {
+    outline: 2px solid var(--rfs-accent);
+    outline-offset: 2px;
+  }
+
+  :is(#rfs-sections, .rfs-show-sections) .rfs-section > legend[tabindex]::before {
+    content: "";
+    display: inline-block;
+    inline-size: 7px;
+    block-size: 7px;
+    margin-inline-end: 10px;
+    vertical-align: .12em;
+    border-inline-end: 2px solid currentColor;
+    border-block-end: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform .2s ease;
+  }
+
+  :is(#rfs-sections, .rfs-show-sections) .rfs-section.rfs-collapsed > legend[tabindex]::before {
+    transform: rotate(-45deg);
+  }
+
+  :is(#rfs-sections, .rfs-show-sections) .rfs-section.rfs-collapsed > legend[tabindex]:dir(rtl)::before {
+    transform: rotate(135deg);
+  }
+
+  :is(#rfs-sections, .rfs-show-sections) .rfs-section.rfs-collapsed > :not(legend) {
+    display: none !important;
+  }
+
+  :is(#rfs-sections, .rfs-show-sections) .rfs-section > legend[data-rfs-count]::after {
+    content: attr(data-rfs-count);
+    display: inline-block;
+    margin-inline-start: 10px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .75);
+    color: var(--rfs-banner-text);
+    font-size: .85em;
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
+    text-transform: none;
+  }
+
+  /* A required field is still empty in this section. */
+  #rfs-sections .rfs-section > legend[data-rfs-missing="1"]::after {
+    background: #c0392b;
+    color: #fff;
+  }
+
+  #rfs-sections .rfs-missing {
+    border-color: #e0a29b;
+    border-inline-start-color: #c0392b;
+    background-image: linear-gradient(to bottom, rgba(192, 57, 43, .05), rgba(192, 57, 43, 0));
+  }
+
+  /* Empty values (issue view with the filter off) are muted instead of vanishing. */
+  .issue .attributes .rfs-show-sections .attribute.rfs-empty {
+    opacity: .6;
+    background-image: repeating-linear-gradient(135deg, transparent 0 6px, rgba(0, 0, 0, .025) 6px 12px);
+  }
+
+  .issue .attributes .rfs-show-sections .attribute.rfs-empty:hover {
+    opacity: 1;
+  }
+
+  /* Soft entrance, staggered by column. */
+  @keyframes rfs-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  :is(#rfs-sections, .rfs-show-sections) .rfs-cell > :is(p, .attribute) {
+    animation: rfs-in .35s ease backwards;
+  }
+
+  :is(#rfs-sections, .rfs-show-sections) .rfs-cell:nth-child(2) > :is(p, .attribute) { animation-delay: .04s; }
+  :is(#rfs-sections, .rfs-show-sections) .rfs-cell:nth-child(3) > :is(p, .attribute) { animation-delay: .08s; }
+  :is(#rfs-sections, .rfs-show-sections) .rfs-cell:nth-child(4) > :is(p, .attribute) { animation-delay: .12s; }
+
   @media (prefers-reduced-motion: reduce) {
-    #rfs-sections p, .rfs-show-sections .attribute {
+    :is(#rfs-sections, .rfs-show-sections) :is(p, .attribute, legend, legend::before) {
       transition: none;
+      animation: none;
       transform: none !important;
     }
   }

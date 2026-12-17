@@ -85,6 +85,8 @@
     }
 
     container.appendChild(fieldset);
+    rfsTrackFormSection(fieldset, legend);
+    rfsEnhanceSection(fieldset, legend, title);
   }
 
   const layout = planSections(sections, fields, container.dataset.otherFields);

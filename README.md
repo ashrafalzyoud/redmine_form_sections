@@ -14,6 +14,9 @@ It groups custom fields into named sections with explicit rows and one to four c
 - Create, rename, and delete sections; reorder sections with drag and drop.
 - Arrange custom fields in rows of one to four cells and place them by drag and drop or with the positioning dialog.
 - Find unclassified fields using a search box.
+- Collapse and expand sections by clicking their title (remembered in the browser); each title shows a filled/total counter.
+- In the edit form, required fields left empty are highlighted; in the issue view, empty fields are muted when the filter is off.
+- Field cards with a hover/focus effect, shared by the edit form and the issue view (colors are CSS variables in `_theme.css.erb`).
 - Enable the plugin independently for each project.
 - Hide empty fields on the issue view with an optional filter (off by default).
 - Validate configuration before saving and detect concurrent edits.

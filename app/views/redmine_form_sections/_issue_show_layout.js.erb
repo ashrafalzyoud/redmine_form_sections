@@ -17,6 +17,14 @@ function attachEmptyFieldFilter(checkbox, sections, window) {
     !hasRenderedFieldValue(node.querySelector(':scope > .value'))
   ));
 
+  for (const node of emptyFields) node.classList.toggle('rfs-empty', true);
+  for (const { section, groups } of sections) {
+    const nodes = new Set(groups.flatMap(group => group.nodes));
+    const filled = [...nodes].filter(node => !emptyFields.has(node)).length;
+    const legend = section.firstElementChild;
+    if (legend) legend.dataset.rfsCount = `${filled}/${nodes.size}`;
+  }
+
   function updateFilter() {
     for (const { section, groups } of sections) {
       let visible = false;
@@ -128,7 +136,8 @@ function arrangeIssueShowFields(document) {
   for (const { title, columns, rows, fullWidth } of layout) {
     const section = container.appendChild(document.createElement('fieldset'));
     section.className = 'rfs-section';
-    section.appendChild(document.createElement('legend')).textContent = title;
+    const legend = section.appendChild(document.createElement('legend'));
+    legend.textContent = title;
     const groups = appendFieldRows(section, rows, columns, prepareMove);
     if (fullWidth.length) {
       const wide = section.appendChild(document.createElement('div'));
@@ -137,7 +146,7 @@ function arrangeIssueShowFields(document) {
       nodes.forEach(node => prepareMove(node, wide));
       groups.push({ element: wide, nodes });
     }
-    filterSections.push({ section, groups });
+    filterSections.push({ section, groups, legend, title });
   }
   if (moves.length !== fields.length || new Set(moves.map(move => move.node)).size !== fields.length) return;
 
@@ -161,5 +170,7 @@ function arrangeIssueShowFields(document) {
   }
 
   moves.forEach(({ origin }) => origin.remove());
+  // After the filter has measured every value: a collapsed section cannot be measured.
+  filterSections.forEach(({ section, legend, title }) => rfsEnhanceSection(section, legend, title));
   ordinary?.remove();
 }
