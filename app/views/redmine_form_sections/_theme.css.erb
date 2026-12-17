@@ -17,19 +17,24 @@
     --rfs-gap: 10px;
     --rfs-radius: 8px;
     --rfs-logo-h: 92px;
+    --rfs-panel-from: #e3ecf7;
+    --rfs-panel-to: #c9daee;
+    --rfs-panel-border: #b4c8e0;
+    --rfs-stripe: rgba(23, 79, 124, .05);
+    --rfs-hair: 201, 162, 77;
     --rfs-logo: url("<%= rfs_image_path(name: 'logo', v: 2) %>");
     --rfs-watermark: url("<%= rfs_image_path(name: 'watermark', v: 2) %>");
 
     box-sizing: border-box;
     margin-block: 14px;
     padding: 16px 18px 6px;
-    border: 1px solid #d3deec;
+    border: 1px solid var(--rfs-panel-border);
     border-radius: 14px;
     color: var(--rfs-ink);
     background:
       var(--rfs-watermark) center / 380px auto no-repeat space,
-      repeating-linear-gradient(115deg, transparent 0 46px, rgba(23, 79, 124, .03) 46px 47px),
-      linear-gradient(180deg, #f7faff 0, #eaf0f9 100%);
+      repeating-linear-gradient(115deg, transparent 0 46px, var(--rfs-stripe) 46px 47px),
+      linear-gradient(180deg, var(--rfs-panel-from) 0, var(--rfs-panel-to) 100%);
     box-shadow: 0 6px 20px rgba(23, 50, 90, .10), inset 0 1px 0 #fff;
   }
 
