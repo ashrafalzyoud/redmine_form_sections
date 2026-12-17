@@ -1,3 +1,5 @@
+  /* Responsive columns. The panel (#rfs-sections / .rfs-show-sections) is the size container, so the
+     layout follows the real width available, whatever the screen size, browser zoom or Redmine sidebar. */
   .rfs-section > .rfs-row {
     display: grid;
     grid-template-columns: repeat(var(--rfs-visible-columns, 1), minmax(0, 1fr));
@@ -5,28 +7,36 @@
     align-items: start;
   }
 
-  .rfs-section[data-rfs-columns="2"] > .rfs-row {
+  .rfs-section[data-rfs-columns] {
     --rfs-visible-columns: var(--rfs-columns);
   }
 
-  .rfs-section:is([data-rfs-columns="3"], [data-rfs-columns="4"]) {
-    container: rfs-ticket-section / inline-size;
-  }
-
-  @container rfs-ticket-section (min-width: 42rem) {
-    .rfs-section[data-rfs-columns="3"] > .rfs-row {
-      --rfs-visible-columns: var(--rfs-columns);
+  /* 4 columns -> 2 when the panel is under 68rem wide. */
+  @container rfs-panel (max-width: 68rem) {
+    .rfs-section[data-rfs-columns="4"] {
+      --rfs-visible-columns: 2;
+    }
+    .rfs-section[data-rfs-columns="4"] .rfs-cell:empty {
+      display: none;
     }
   }
 
-  @container rfs-ticket-section (min-width: 56rem) {
-    .rfs-section[data-rfs-columns="4"] > .rfs-row {
-      --rfs-visible-columns: var(--rfs-columns);
+  /* 3 columns -> 2 under 52rem. */
+  @container rfs-panel (max-width: 52rem) {
+    .rfs-section[data-rfs-columns="3"] {
+      --rfs-visible-columns: 2;
+    }
+    .rfs-section[data-rfs-columns="3"] .rfs-cell:empty {
+      display: none;
     }
   }
 
-  @media (max-width: 899px) {
-    .rfs-section[data-rfs-columns] > .rfs-row {
+  /* Everything -> 1 column under 34rem. */
+  @container rfs-panel (max-width: 34rem) {
+    .rfs-section[data-rfs-columns] {
       --rfs-visible-columns: 1;
+    }
+    .rfs-section[data-rfs-columns] .rfs-cell:empty {
+      display: none;
     }
   }

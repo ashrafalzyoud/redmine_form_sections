@@ -8,6 +8,12 @@
 <style>
   <%= render partial: 'redmine_form_sections/row_layout', formats: [:css] %>
 
+  /* The issue box takes the panel's blue family instead of Redmine's cream. */
+  div.issue.details:has(.rfs-show-sections) {
+    background: #f6fbff;
+    border-color: #cddff1;
+  }
+
   .rfs-show-sections > .rfs-show-filter {
     display: block;
     margin: 0 0 12px;

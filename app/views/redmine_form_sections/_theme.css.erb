@@ -9,14 +9,16 @@
     --rfs-muted: #7a8aa3;
     --rfs-accent: var(--rfs-gold);
     --rfs-card-bg: #fff;
-    --rfs-card-bg-hover: #fffcf3;
+    --rfs-card-bg-hover: var(--rfs-hover-bg);
     --rfs-card-border: #d5dfec;
     --rfs-card-edge: #7d9cc4;
     --rfs-label-color: var(--rfs-ink);
     --rfs-label-width: 42%;
     --rfs-gap: 10px;
     --rfs-radius: 8px;
-    --rfs-logo-h: 92px;
+    --rfs-logo-h: clamp(52px, 7cqi, 92px);
+    --rfs-hover: #2f80b7;
+    --rfs-hover-bg: #eef6ff;
     --rfs-panel-from: #e3ecf7;
     --rfs-panel-to: #c9daee;
     --rfs-panel-border: #b4c8e0;
@@ -25,9 +27,11 @@
     --rfs-logo: url("<%= rfs_image_path(name: 'logo', v: 2) %>");
     --rfs-watermark: url("<%= rfs_image_path(name: 'watermark', v: 2) %>");
 
+    container: rfs-panel / inline-size;
     box-sizing: border-box;
+    max-inline-size: 100%;
     margin-block: 14px;
-    padding: 16px 18px 6px;
+    padding: clamp(8px, 1.6cqi, 16px) clamp(8px, 1.8cqi, 18px) 6px;
     border: 1px solid var(--rfs-panel-border);
     border-radius: 14px;
     color: var(--rfs-ink);
@@ -143,19 +147,26 @@
     margin-block-end: var(--rfs-gap);
   }
 
-  /* Hover (and keyboard focus inside a form card): gold edge, soft lift. */
+  /* Hover (and keyboard focus inside a form card): blue edge, soft lift. */
   #rfs-sections .rfs-cell > p:is(:hover, :focus-within),
   #rfs-sections > .rfs-section > p:is(:hover, :focus-within),
   .issue .attributes .rfs-show-sections .attribute:hover {
     background: var(--rfs-card-bg-hover) !important;
-    border-color: var(--rfs-gold) !important;
-    box-shadow: 0 6px 16px rgba(23, 50, 90, .16), 0 0 0 1px rgba(201, 162, 77, .35);
+    border-color: var(--rfs-hover) !important;
+    box-shadow: 0 6px 16px rgba(23, 80, 130, .20), 0 0 0 1px rgba(47, 128, 183, .35);
     transform: translateY(-1px);
   }
 
   #rfs-sections :is(.rfs-cell, .rfs-section) > p:is(:hover, :focus-within) > label,
   .issue .attributes .rfs-show-sections .attribute:hover > .label {
-    color: #8a6a1f;
+    color: var(--rfs-hover);
+  }
+
+  /* Edit form: controls fill their card at any width. */
+  #rfs-sections .rfs-cell > p :is(input:is([type="text"], [type="number"], [type="date"], [type="email"], [type="url"], :not([type])), select, textarea) {
+    inline-size: 100%;
+    max-inline-size: 100%;
+    box-sizing: border-box;
   }
 
   /* Numbers line up and read well in Arabic and Latin digits alike. */
@@ -195,12 +206,6 @@
   :is(#rfs-sections, .rfs-show-sections) .rfs-cell:nth-child(2) > :is(p, .attribute) { animation-delay: .04s; }
   :is(#rfs-sections, .rfs-show-sections) .rfs-cell:nth-child(3) > :is(p, .attribute) { animation-delay: .08s; }
   :is(#rfs-sections, .rfs-show-sections) .rfs-cell:nth-child(4) > :is(p, .attribute) { animation-delay: .12s; }
-
-  @media (max-width: 899px) {
-    :is(#rfs-sections, .rfs-show-sections) {
-      --rfs-logo-h: 70px;
-    }
-  }
 
   @media (prefers-reduced-motion: reduce) {
     :is(#rfs-sections, .rfs-show-sections) :is(p, .attribute) {
