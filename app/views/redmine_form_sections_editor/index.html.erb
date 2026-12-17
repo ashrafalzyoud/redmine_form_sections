@@ -53,7 +53,7 @@
   }
 
   .rfs-editor-field-id {
-    margin-left: 6px;
+    margin-inline-start: 6px;
     font-size: 11px;
     color: var(--rm-muted, #777777);
     white-space: nowrap;
@@ -121,7 +121,7 @@
   /* Retrait d un champ invalide de la configuration */
   .rfs-editor-remove-invalid-field {
     flex-shrink: 0;
-    margin-left: auto;
+    margin-inline-start: auto;
     padding: 2px 7px;
     font-size: 14px;
     line-height: 1.2;
@@ -966,7 +966,7 @@
 <% end %>
 
 <%# Accès secondaire à la configuration YAML avancée. %>
-<p style="text-align: right; margin-top: 16px;">
+<p style="text-align: end; margin-top: 16px;">
   <%= link_to(
     l(:label_rfs_open_yaml_editor),
     plugin_settings_path('redmine_form_sections')

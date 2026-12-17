@@ -18,7 +18,7 @@ It groups custom fields into named sections with explicit rows and one to four c
 - Hide empty fields on the issue view with a filter enabled by default.
 - Validate configuration before saving and detect concurrent edits.
 - View, edit, and export the YAML configuration when advanced access is needed.
-- Use the administration interface in French or English.
+- Use the administration interface in French, English or Arabic (right-to-left layouts supported).
 
 The plugin rearranges fields already present in each view. Redmine continues to manage their definitions and values.
 
