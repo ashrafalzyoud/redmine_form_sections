@@ -4,7 +4,7 @@ class RedmineFormSectionsEditorController < ApplicationController
   layout 'admin'
 
   before_action :require_admin
-  require_sudo_mode :update
+  require_sudo_mode :update, :copy
 
   def index
     @trackers = Tracker.order(:position, :id)
@@ -115,6 +115,46 @@ class RedmineFormSectionsEditorController < ApplicationController
       **e.interpolation
     )
 
+    redirect_to rfs_editor_path(tracker_id: params[:tracker_id])
+  end
+
+  # Copy the saved layout of one tracker to other trackers.
+  def copy
+    source = Tracker.find_by(id: params[:tracker_id])
+    return render_404 unless source
+
+    targets = Tracker.where(id: Array(params[:target_ids]).map(&:to_i)).where.not(id: source.id).to_a
+    if targets.empty?
+      flash[:error] = l(:error_rfs_editor_copy_no_target)
+      return redirect_to rfs_editor_path(tracker_id: source.id)
+    end
+
+    settings = Setting.plugin_redmine_form_sections.deep_dup
+    yaml_text = settings['layouts_yaml']
+    config = RedmineFormSections::LayoutProvider.parse_config(yaml_text)
+    sections = config&.dig('trackers', source.id) || []
+    if config.nil? || sections.empty? || RedmineFormSections::LayoutProvider.legacy_sections(sections).any?
+      flash[:error] = l(:error_rfs_editor_copy_no_source)
+      return redirect_to rfs_editor_path(tracker_id: source.id)
+    end
+
+    targets.each do |target|
+      allowed = target.custom_field_ids
+      adapted = sections.map do |section|
+        rows = section.fetch('rows').map { |row| row.map { |id| allowed.include?(id) ? id : nil } }
+        section.merge('rows' => rows.reject { |row| row.compact.empty? })
+      end
+      yaml_text = RedmineFormSections::LayoutEditor.build_yaml(
+        yaml_text: yaml_text, tracker_id: target.id, sections: adapted
+      )
+    end
+
+    settings['layouts_yaml'] = yaml_text
+    Setting.plugin_redmine_form_sections = settings
+    flash[:notice] = l(:notice_rfs_editor_copied, count: targets.size)
+    redirect_to rfs_editor_path(tracker_id: source.id)
+  rescue RedmineFormSections::LayoutProvider::InvalidConfiguration => e
+    flash[:error] = I18n.t(e.translation_key, **e.interpolation)
     redirect_to rfs_editor_path(tracker_id: params[:tracker_id])
   end
 

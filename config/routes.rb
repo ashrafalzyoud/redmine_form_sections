@@ -19,6 +19,10 @@ patch 'redmine_form_sections/editor',
       to: 'redmine_form_sections_editor#update',
       as: :rfs_editor_save
 
+patch 'redmine_form_sections/editor/copy',
+      to: 'redmine_form_sections_editor#copy',
+      as: :rfs_editor_copy
+
 # Decorative images (logo, watermark) used by the form and issue view themes.
 get 'redmine_form_sections/images/:name',
     to: 'redmine_form_sections_assets#show',

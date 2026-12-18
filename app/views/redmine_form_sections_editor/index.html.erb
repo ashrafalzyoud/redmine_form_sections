@@ -796,6 +796,10 @@
     max-width: 100%;
   }
 
+  .rfs-editor-copy { margin-block: 10px; padding: 8px 12px; border: 1px solid #c9daee; border-radius: 8px; background: #f6fbff; }
+  .rfs-editor-copy summary { cursor: pointer; font-weight: 600; }
+  .rfs-editor-copy-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 12px; max-height: 240px; overflow: auto; margin-block: 8px; }
+
 </style>
 
 <% editable_tracker = @tracker && !@migration_required %>
@@ -837,6 +841,22 @@
       <p class="rfs-editor-save-notice" data-rfs-save-notice data-rfs-normalization-notice><%= l(:text_rfs_editor_dedicated_full_width_rows) %></p>
     <% end %>
     <p id="rfs-editor-status" role="status"></p>
+  <% end %>
+
+  <% if editable_tracker && @sections.present? %>
+    <details class="rfs-editor-copy">
+      <summary><%= l(:label_rfs_editor_copy_title) %></summary>
+      <%= form_tag(rfs_editor_copy_path, method: :patch, data: { confirm: l(:text_rfs_editor_copy_confirm) }) do %>
+        <%= hidden_field_tag :tracker_id, @tracker.id %>
+        <p><%= l(:text_rfs_editor_copy_help) %></p>
+        <div class="rfs-editor-copy-list">
+          <% @trackers.reject { |t| t.id == @tracker.id }.each do |t| %>
+            <label><%= check_box_tag 'target_ids[]', t.id, false, id: "rfs_copy_#{t.id}" %> <%= "#{t.name} (ID #{t.id})" %></label>
+          <% end %>
+        </div>
+        <%= submit_tag l(:button_rfs_editor_copy) %>
+      <% end %>
+    </details>
   <% end %>
 
   <% if @invalid_saved_yaml %>
