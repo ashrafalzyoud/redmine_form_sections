@@ -63,6 +63,8 @@ fr:
   error_rfs_editor_copy_no_target: "Sélectionnez au moins un tracker."
   error_rfs_editor_copy_no_source: "Enregistrez d'abord une disposition pour ce tracker."
   notice_rfs_editor_copied: "Disposition copiée vers %{count} tracker(s)."
+  label_rfs_all_projects: "Activer sur tous les projets"
+  text_rfs_all_projects_help: "Si coché, les sections s'appliquent à tous les projets, que le module soit activé ou non. Sinon, activez le module « Form Sections » sur chaque projet."
   button_rfs_editor_save: "Enregistrer"
   label_rfs_editor_unclassified_fields: "Champs non classés"
   label_rfs_editor_all_fields_classified: "Tous les champs associés à ce tracker sont affectés à une section."

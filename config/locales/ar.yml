@@ -65,6 +65,8 @@ ar:
   error_rfs_editor_copy_no_target: "اختر تراكراً واحداً على الأقل."
   error_rfs_editor_copy_no_source: "احفظ تخطيطاً لهذا التراكر أولاً."
   notice_rfs_editor_copied: "تم نسخ التخطيط إلى %{count} تراكر."
+  label_rfs_all_projects: "تفعيل الإضافة على جميع المشاريع"
+  text_rfs_all_projects_help: "عند التفعيل تُطبَّق الأقسام على كل المشاريع سواء فُعّل موديول الإضافة على المشروع أم لا. وعند الإلغاء يجب تفعيل موديول «Form Sections» في كل مشروع على حدة."
   button_rfs_editor_save: "حفظ"
   label_rfs_editor_unclassified_fields: "الحقول غير المصنّفة"
   label_rfs_editor_all_fields_classified: "تم إسناد جميع الحقول المرتبطة بهذا التتبّع إلى أقسام."

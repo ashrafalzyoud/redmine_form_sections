@@ -23,7 +23,8 @@ Redmine::Plugin.register :redmine_form_sections do
        html: { class: 'icon icon-custom-fields' }
 
   settings default: {
-    'layouts_yaml' => "trackers: {}\n"
+    'layouts_yaml' => "trackers: {}\n",
+    'all_projects' => '0'
   }, partial: 'settings/redmine_form_sections'
 end
 

@@ -26,7 +26,7 @@ module RedmineFormSections
 
     def issue_show_sections(context)
       issue = context[:issue]
-      return unless issue&.project&.module_enabled?('redmine_form_sections')
+      return unless LayoutProvider.enabled_for?(issue&.project)
 
       LayoutProvider.for_issue(issue)
     end

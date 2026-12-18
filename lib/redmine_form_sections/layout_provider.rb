@@ -15,6 +15,15 @@ module RedmineFormSections
       end
     end
 
+    # True when the plugin applies to the project: either the global
+    # "all projects" setting is on, or the project module is enabled.
+    def self.enabled_for?(project)
+      return false unless project
+
+      Setting.plugin_redmine_form_sections['all_projects'].to_s == '1' ||
+        project.module_enabled?('redmine_form_sections')
+    end
+
     def self.for_issue(issue)
       yaml_text = Setting.plugin_redmine_form_sections['layouts_yaml']
       sections = parse_config(yaml_text)&.dig('trackers', issue.tracker_id.to_i)

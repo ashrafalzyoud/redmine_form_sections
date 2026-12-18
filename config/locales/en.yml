@@ -63,6 +63,8 @@ en:
   error_rfs_editor_copy_no_target: "Select at least one tracker."
   error_rfs_editor_copy_no_source: "Save a layout for this tracker first."
   notice_rfs_editor_copied: "Layout copied to %{count} tracker(s)."
+  label_rfs_all_projects: "Enable on all projects"
+  text_rfs_all_projects_help: "When checked, the sections apply to every project, whether or not the module is enabled on it. When unchecked, enable the \"Form Sections\" module on each project."
   button_rfs_editor_save: "Save"
   label_rfs_editor_unclassified_fields: "Unclassified fields"
   label_rfs_editor_all_fields_classified: "All fields associated with this tracker have been assigned to a section."

@@ -2,6 +2,15 @@
 <%= hidden_field_tag :yaml_fingerprint, @rfs_yaml_fingerprint || Digest::SHA256.hexdigest(saved_yaml.to_s) %>
 
 <p>
+  <%= hidden_field_tag 'settings[all_projects]', '0', id: nil %>
+  <label>
+    <%= check_box_tag 'settings[all_projects]', '1', @settings['all_projects'].to_s == '1', id: 'rfs_all_projects' %>
+    <%= l(:label_rfs_all_projects) %>
+  </label>
+  <br><em class="info"><%= l(:text_rfs_all_projects_help) %></em>
+</p>
+
+<p>
   <label for="rfs_layouts_yaml">
     <%= l(:label_rfs_layouts_yaml) %>
   </label>

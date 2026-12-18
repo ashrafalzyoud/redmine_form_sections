@@ -1,4 +1,4 @@
-<% if @issue.project&.module_enabled?('redmine_form_sections') %>
+<% if RedmineFormSections::LayoutProvider.enabled_for?(@issue.project) %>
 <% sections = RedmineFormSections::LayoutProvider.for_issue(@issue) %>
 
 <div id="rfs-sections"
