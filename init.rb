@@ -24,7 +24,8 @@ Redmine::Plugin.register :redmine_form_sections do
 
   settings default: {
     'layouts_yaml' => "trackers: {}\n",
-    'all_projects' => '0'
+    'all_projects' => '0',
+    'admin_only_field_ids' => []
   }, partial: 'settings/redmine_form_sections'
 end
 
@@ -32,6 +33,13 @@ require_relative 'lib/redmine_form_sections/hooks'
 require_relative 'lib/redmine_form_sections/layout_provider'
 require_relative 'lib/redmine_form_sections/layout_editor'
 require_relative 'lib/redmine_form_sections/settings_controller_patch'
+require_relative 'lib/redmine_form_sections/custom_field_visibility_patch'
+
+Rails.configuration.to_prepare do
+  unless IssueCustomField.included_modules.include?(RedmineFormSections::CustomFieldVisibilityPatch)
+    IssueCustomField.prepend(RedmineFormSections::CustomFieldVisibilityPatch)
+  end
+end
 
 unless SettingsController.included_modules.include?(
   RedmineFormSections::SettingsControllerPatch

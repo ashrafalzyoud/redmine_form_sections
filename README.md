@@ -16,6 +16,7 @@ It groups custom fields into named sections with explicit rows and one to four c
 - Find unclassified fields using a search box.
 - Long notes in the issue view keep the normal card size with the label above the text and are shortened with a "show more" button when they overflow.
 - Plugin settings: "Enable on all projects" applies the sections everywhere without enabling the module project by project.
+- Plugin settings: choose custom fields that only administrators can see and edit (enforced server-side through Redmine's field visibility).
 - In the visual editor, a saved tracker layout can be copied to several other trackers at once (fields not belonging to a target tracker are skipped).
 - In the edit form, required fields left empty are highlighted; in the issue view, empty fields are muted when the filter is off.
 - Light panel with a logo header and a faint watermark (replace the PNGs in `assets/images/`; they are served by the plugin itself), centered navy section titles with gold accents and white field cards with a hover/focus effect, shared by the edit form and the issue view (colors are CSS variables in `_theme.css.erb`).

@@ -11,6 +11,18 @@
 </p>
 
 <p>
+  <label for="rfs_admin_only_fields"><%= l(:label_rfs_admin_only_fields) %></label>
+  <%= hidden_field_tag 'settings[admin_only_field_ids][]', '', id: nil %>
+  <%= select_tag 'settings[admin_only_field_ids][]',
+        options_for_select(
+          IssueCustomField.sorted.map { |field| ["#{field.name} (ID #{field.id})", field.id.to_s] },
+          Array(@settings['admin_only_field_ids']).map(&:to_s)
+        ),
+        multiple: true, size: 10, id: 'rfs_admin_only_fields', style: 'min-width: 420px;' %>
+  <br><em class="info"><%= l(:text_rfs_admin_only_fields_help) %></em>
+</p>
+
+<p>
   <label for="rfs_layouts_yaml">
     <%= l(:label_rfs_layouts_yaml) %>
   </label>
