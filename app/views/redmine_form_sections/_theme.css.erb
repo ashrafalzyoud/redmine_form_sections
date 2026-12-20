@@ -42,18 +42,6 @@
     box-shadow: 0 6px 20px rgba(23, 50, 90, .10), inset 0 1px 0 #fff;
   }
 
-  /* Logo header: logo in the middle, gold hairlines fading towards both sides. */
-  :is(#rfs-sections, .rfs-show-sections)::before {
-    content: "";
-    display: block;
-    block-size: calc(var(--rfs-logo-h) + 8px);
-    margin-block-end: 10px;
-    background:
-      var(--rfs-logo) center / auto var(--rfs-logo-h) no-repeat,
-      linear-gradient(to right, rgba(201, 162, 77, 0), rgba(201, 162, 77, .8)) 4% 50% / 34% 1px no-repeat,
-      linear-gradient(to right, rgba(201, 162, 77, .8), rgba(201, 162, 77, 0)) 96% 50% / 34% 1px no-repeat;
-  }
-
   :is(#rfs-sections, .rfs-show-sections) .rfs-section {
     border: 0;
     padding: 0;
