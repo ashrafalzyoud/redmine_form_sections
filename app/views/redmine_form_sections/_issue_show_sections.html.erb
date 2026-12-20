@@ -14,11 +14,23 @@
     border-color: #cddff1;
   }
 
+  .rfs-show-sections {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* The "hide empty fields" checkbox is the very first thing in the panel, above the logo. */
   .rfs-show-sections > .rfs-show-filter {
-    display: block;
-    margin: 0 0 12px;
+    order: -2;
+    align-self: flex-start;
+    margin: 0 0 4px;
     color: var(--rfs-navy);
     font-weight: 600;
+  }
+
+  .rfs-show-sections::before {
+    order: -1;
+    margin-block-end: 2px !important;
   }
 
   .rfs-show-sections > .rfs-section.rfs-hidden-by-filter,
