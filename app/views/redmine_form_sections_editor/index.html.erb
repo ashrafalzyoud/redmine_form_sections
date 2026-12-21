@@ -567,7 +567,17 @@
   }
 
   .rfs-editor-add-section-label {
-    display: none;
+    display: inline;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  /* The last button always shows its text so adding a section is easy to find (also on Redmine 5). */
+  .rfs-editor .rfs-editor-add-section:has(.rfs-editor-add-section-label) {
+    width: auto;
+    padding-inline: 12px;
+    border-color: var(--rfs-editor-border);
+    color: inherit;
   }
 
   .rfs-editor-section-list-empty > .rfs-editor-add-section {
@@ -575,10 +585,6 @@
     padding-inline: 8px;
     border-color: var(--rfs-editor-border);
     color: inherit;
-  }
-
-  .rfs-editor-section-list-empty .rfs-editor-add-section-label {
-    display: inline;
   }
 
   /* Avertissement lorsque le YAML enregistré est invalide */
