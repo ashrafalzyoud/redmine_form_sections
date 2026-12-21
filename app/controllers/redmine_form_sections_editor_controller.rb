@@ -138,20 +138,31 @@ class RedmineFormSectionsEditorController < ApplicationController
       return redirect_to rfs_editor_path(tracker_id: source.id)
     end
 
+    copied = 0
     targets.each do |target|
       allowed = target.custom_field_ids
       adapted = sections.map do |section|
         rows = section.fetch('rows').map { |row| row.map { |id| allowed.include?(id) ? id : nil } }
         section.merge('rows' => rows.reject { |row| row.compact.empty? })
       end
+      # A section needs at least one field: drop sections that end up empty for this tracker.
+      adapted = adapted.reject { |section| section['rows'].empty? }
+      next if adapted.empty?
+
       yaml_text = RedmineFormSections::LayoutEditor.build_yaml(
         yaml_text: yaml_text, tracker_id: target.id, sections: adapted
       )
+      copied += 1
+    end
+
+    if copied.zero?
+      flash[:error] = l(:error_rfs_editor_copy_nothing_applicable)
+      return redirect_to rfs_editor_path(tracker_id: source.id)
     end
 
     settings['layouts_yaml'] = yaml_text
     Setting.plugin_redmine_form_sections = settings
-    flash[:notice] = l(:notice_rfs_editor_copied, count: targets.size)
+    flash[:notice] = l(:notice_rfs_editor_copied, count: copied)
     redirect_to rfs_editor_path(tracker_id: source.id)
   rescue RedmineFormSections::LayoutProvider::InvalidConfiguration => e
     flash[:error] = I18n.t(e.translation_key, **e.interpolation)

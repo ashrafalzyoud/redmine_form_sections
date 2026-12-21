@@ -70,6 +70,7 @@ ar:
   label_rfs_admin_only_fields: "حقول تظهر للمدير (Admin) فقط"
   text_rfs_admin_only_fields_help: "اختر الحقول المخصصة التي يراها ويعدلها المدير فقط (Ctrl+نقر لاختيار أكثر من حقل). لا تظهر لباقي المستخدمين في عرض التذكرة ولا في نموذج التعديل ولا في الـ API. أعمدة وفلاتر قائمة التذاكر تتبع إعداد الظهور الخاص بكل حقل."
   error_rfs_editor_too_long: "التخطيطات المحفوظة أكبر من سعة عمود قاعدة البيانات. شغّل migration الإضافة (rake redmine:plugins:migrate RAILS_ENV=production) ثم أعد المحاولة."
+  error_rfs_editor_copy_nothing_applicable: "لا يوجد أي حقل من هذا التخطيط مرتبط بالتراكرات المحددة، لذلك لم يُنسخ شيء."
   button_rfs_editor_save: "حفظ"
   label_rfs_editor_unclassified_fields: "الحقول غير المصنّفة"
   label_rfs_editor_all_fields_classified: "تم إسناد جميع الحقول المرتبطة بهذا التتبّع إلى أقسام."
