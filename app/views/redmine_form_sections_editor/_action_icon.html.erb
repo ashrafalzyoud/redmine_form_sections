@@ -1,10 +1,10 @@
 <%# Without Redmine's SVG sprite (Redmine 5) fall back to plain text glyphs: they never depend on icon CSS. %>
 <% glyphs = { 'add' => '+', 'del' => '×', 'reorder' => '⋮⋮', 'help' => '?', 'angle-up' => '▲', 'angle-down' => '▼' } %>
 <span class="rfs-editor-action-icon" aria-hidden="true">
-  <% if respond_to?(:sprite_icon) %>
-    <%= sprite_icon(name) %>
-  <% elsif glyphs.key?(name) %>
+  <% if %w[add del].include?(name) || !respond_to?(:sprite_icon) && glyphs.key?(name) %>
     <span class="rfs-editor-glyph rfs-editor-glyph-<%= name %>"><%= glyphs[name] %></span>
+  <% elsif respond_to?(:sprite_icon) %>
+    <%= sprite_icon(name) %>
   <% else %>
     <span class="icon-only <%= legacy_class %> rfs-editor-legacy-icon"></span>
   <% end %>
