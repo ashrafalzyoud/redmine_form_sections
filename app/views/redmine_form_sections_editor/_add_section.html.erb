@@ -1,6 +1,10 @@
 <button type="button" class="rfs-editor-icon-button rfs-editor-add-section" data-rfs-action="add-section"
         aria-label="<%= label %>" title="<%= label %>">
-  <%= render partial: 'action_icon', locals: { name: 'add', legacy_class: 'icon-add' } %>
+  <% if respond_to?(:sprite_icon) %>
+    <%= render partial: 'action_icon', locals: { name: 'add', legacy_class: 'icon-add' } %>
+  <% else %>
+    <span class="rfs-editor-plus" aria-hidden="true">+</span>
+  <% end %>
   <% if last %>
     <span class="rfs-editor-add-section-label"><%= l(:label_rfs_editor_add_section) %></span>
   <% end %>

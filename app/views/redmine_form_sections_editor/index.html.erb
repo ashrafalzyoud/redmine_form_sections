@@ -557,6 +557,23 @@
     margin-inline: auto;
   }
 
+  /* Always visible, also on Redmine 5 where the sprite icons are missing. */
+  .rfs-editor .rfs-editor-add-section {
+    border-color: var(--rfs-editor-border);
+    background: var(--rfs-editor-card-bg);
+    color: #3c7baa;
+  }
+
+  .rfs-editor .rfs-editor-add-section:hover {
+    background: var(--rfs-editor-panel-bg);
+  }
+
+  .rfs-editor-plus {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
   .rfs-editor .rfs-editor-add-section:focus-visible {
     outline: 2px solid var(--rm-accent, #4b91c2);
     outline-offset: -2px;
