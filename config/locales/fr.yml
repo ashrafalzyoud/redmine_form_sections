@@ -67,6 +67,7 @@ fr:
   text_rfs_all_projects_help: "Si coché, les sections s'appliquent à tous les projets, que le module soit activé ou non. Sinon, activez le module « Form Sections » sur chaque projet."
   label_rfs_admin_only_fields: "Champs visibles par les administrateurs uniquement"
   text_rfs_admin_only_fields_help: "Sélectionnez les champs personnalisés visibles et modifiables uniquement par les administrateurs (Ctrl+clic pour en choisir plusieurs). Les autres utilisateurs ne les voient pas dans la fiche, le formulaire ou l'API. Les colonnes et filtres de la liste suivent la visibilité propre à chaque champ."
+  error_rfs_editor_too_long: "Les dispositions enregistrées sont trop volumineuses pour la colonne de la base de données. Exécutez la migration du plugin (rake redmine:plugins:migrate RAILS_ENV=production) puis réessayez."
   button_rfs_editor_save: "Enregistrer"
   label_rfs_editor_unclassified_fields: "Champs non classés"
   label_rfs_editor_all_fields_classified: "Tous les champs associés à ce tracker sont affectés à une section."

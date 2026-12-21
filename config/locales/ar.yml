@@ -69,6 +69,7 @@ ar:
   text_rfs_all_projects_help: "عند التفعيل تُطبَّق الأقسام على كل المشاريع سواء فُعّل موديول الإضافة على المشروع أم لا. وعند الإلغاء يجب تفعيل موديول «Form Sections» في كل مشروع على حدة."
   label_rfs_admin_only_fields: "حقول تظهر للمدير (Admin) فقط"
   text_rfs_admin_only_fields_help: "اختر الحقول المخصصة التي يراها ويعدلها المدير فقط (Ctrl+نقر لاختيار أكثر من حقل). لا تظهر لباقي المستخدمين في عرض التذكرة ولا في نموذج التعديل ولا في الـ API. أعمدة وفلاتر قائمة التذاكر تتبع إعداد الظهور الخاص بكل حقل."
+  error_rfs_editor_too_long: "التخطيطات المحفوظة أكبر من سعة عمود قاعدة البيانات. شغّل migration الإضافة (rake redmine:plugins:migrate RAILS_ENV=production) ثم أعد المحاولة."
   button_rfs_editor_save: "حفظ"
   label_rfs_editor_unclassified_fields: "الحقول غير المصنّفة"
   label_rfs_editor_all_fields_classified: "تم إسناد جميع الحقول المرتبطة بهذا التتبّع إلى أقسام."

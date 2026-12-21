@@ -67,6 +67,7 @@ en:
   text_rfs_all_projects_help: "When checked, the sections apply to every project, whether or not the module is enabled on it. When unchecked, enable the \"Form Sections\" module on each project."
   label_rfs_admin_only_fields: "Fields visible to administrators only"
   text_rfs_admin_only_fields_help: "Select the custom fields that only administrators can see and edit (Ctrl+click to select several). Other users do not see them in the issue view, edit form or API. Issue list columns and filters still follow each field's own visibility setting."
+  error_rfs_editor_too_long: "The saved layouts are too large for the database column. Run the plugin migration (rake redmine:plugins:migrate RAILS_ENV=production) and try again."
   button_rfs_editor_save: "Save"
   label_rfs_editor_unclassified_fields: "Unclassified fields"
   label_rfs_editor_all_fields_classified: "All fields associated with this tracker have been assigned to a section."

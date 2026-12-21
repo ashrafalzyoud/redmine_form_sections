@@ -156,6 +156,9 @@ class RedmineFormSectionsEditorController < ApplicationController
   rescue RedmineFormSections::LayoutProvider::InvalidConfiguration => e
     flash[:error] = I18n.t(e.translation_key, **e.interpolation)
     redirect_to rfs_editor_path(tracker_id: params[:tracker_id])
+  rescue ActiveRecord::ValueTooLong
+    flash[:error] = l(:error_rfs_editor_too_long)
+    redirect_to rfs_editor_path(tracker_id: params[:tracker_id])
   end
 
 end
